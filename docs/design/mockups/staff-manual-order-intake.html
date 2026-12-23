@@ -1,0 +1,605 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ago &amp; Mariz — Staff Desk | Manual Order Intake</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="506a793ec5ac474a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#166534',
+        'forest-green-hover': '#14532D',
+        'amber-accent': '#D97706',
+        'channel-blue': '#2563EB',
+        'danger-red': '#DC2626',
+        'light-primary': '#166534',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCFCE7',
+        'light-on-primary-container': '#14532D',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F1F5F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-sidebar-bg': '#0F172A',
+        'light-on-sidebar': '#F8FAFC',
+        'light-sidebar-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Matches StaffFefoPicking.html) -->
+    <header class="bg-light-surface border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span>
+          </div>
+          <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Ago &amp; Mariz — Staff Desk</h1>
+        </div>
+
+        <nav aria-label="Staff Desk navigation" class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="#order-queue" class="inline-flex items-center gap-gutter-sm rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Order Queue &amp; FEFO Picking</span>
+            <span class="inline-flex items-center justify-center rounded-full bg-light-warning-container px-gutter-sm py-gutter-xs text-light-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+          </a>
+          <a href="#record-order" aria-current="page" class="inline-flex items-center gap-gutter-xs rounded-sm bg-light-primary-container px-gutter-md py-gutter-sm text-light-on-primary-container transition-colors duration-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Record Walk-In / Messenger Order</span>
+          </a>
+          <a href="#expiry-monitor" class="inline-flex items-center gap-gutter-xs rounded-sm px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Batch Expiry Monitor</span>
+          </a>
+        </nav>
+
+        <div class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-subtle px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">badge</span>
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Maria Santos — Staff</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Record Walk-In / Messenger Order</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Encode wholesale or walk-in orders received in person, via Facebook Messenger, or by phone.</p>
+        </div>
+        <div id="intake-toast" hidden class="inline-flex items-center gap-gutter-sm rounded border border-light-primary/40 bg-light-primary-container px-gutter-lg py-gutter-sm text-light-on-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span id="intake-toast-text" class="font-label text-label-md" data-design-text-token="label-md">Order recorded.</span>
+        </div>
+      </div>
+
+      <!-- 2-Column Layout: Left 65% Order Form | Right 35% Live FEFO Preview -->
+      <section aria-label="Manual order intake form and FEFO preview" class="grid grid-cols-1 lg:grid-cols-[65fr_35fr] gap-gutter-xl items-start">
+
+        <!-- Left Column (65%): Order Form -->
+        <form id="manual-order-form" class="rounded border border-light-outline-variant bg-light-surface shadow-sm p-gutter-xl flex flex-col gap-gutter-xl" onsubmit="return false;">
+
+          <!-- 1. Order Channel Selector (Radio Cards) -->
+          <fieldset class="flex flex-col gap-gutter-md">
+            <legend class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">1. Order Channel</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <label class="channel-card relative flex items-center gap-gutter-md rounded border-2 border-light-primary bg-light-primary-container/25 p-gutter-md cursor-pointer transition-colors duration-state-change">
+                <input type="radio" name="order_channel" value="Walk-In" checked class="sr-only">
+                <div class="w-10 h-10 rounded-sm bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">storefront</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Walk-In</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Counter pickup</span>
+                </div>
+              </label>
+
+              <label class="channel-card relative flex items-center gap-gutter-md rounded border border-light-outline-variant bg-light-surface p-gutter-md cursor-pointer hover:border-light-outline transition-colors duration-state-change">
+                <input type="radio" name="order_channel" value="Facebook Messenger" class="sr-only">
+                <div class="w-10 h-10 rounded-sm bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Facebook Messenger</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">FB Page message</span>
+                </div>
+              </label>
+
+              <label class="channel-card relative flex items-center gap-gutter-md rounded border border-light-outline-variant bg-light-surface p-gutter-md cursor-pointer hover:border-light-outline transition-colors duration-state-change">
+                <input type="radio" name="order_channel" value="Phone Call" class="sr-only">
+                <div class="w-10 h-10 rounded-sm bg-light-surface-container text-light-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">call</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Phone Call</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Direct hotline</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <hr class="border-light-outline-variant">
+
+          <!-- 2. Customer Details & Scheduled Date -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">2. Customer &amp; Schedule</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="registered-store" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Registered Grocery Store</label>
+                <select id="registered-store" class="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value>— Walk-In / Unregistered Customer —</option>
+                  <option value="J&amp;M Grocery Store">J&amp;M Grocery Store (Dasmariñas)</option>
+                  <option value="Cavite Fresh Mart">Cavite Fresh Mart (Salitran)</option>
+                  <option value="Imus Central Grocers">Imus Central Grocers (Imus)</option>
+                  <option value="Dasma Public Market Stall 4">Dasma Public Market Stall 4</option>
+                </select>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Select a partner store or leave blank to enter a walk-in name.</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="customer-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Walk-In / Messenger Customer Name</label>
+                <input id="customer-name" name="customer_name" type="text" value="Mang Tonyo Sari-Sari &amp; Eatery" placeholder="e.g., Aling Nena&#39;s Eatery" class="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Used on the order slip when not tied to a registered account.</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="scheduled-date" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Target Pickup / Delivery Date</label>
+                <input id="scheduled-date" name="scheduled_date" type="date" value="2026-12-22" class="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="order-notes" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Staff / Packing Note (Optional)</label>
+                <input id="order-notes" name="notes" type="text" placeholder="e.g., Pack in 5kg insulated bags" class="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-light-outline-variant">
+
+          <!-- 3. Line Items Repeater Table -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">3. Order Line Items</h3>
+              <button type="button" id="add-product-btn" class="inline-flex items-center gap-gutter-xs rounded-sm border border-light-primary bg-light-surface px-gutter-md py-gutter-sm font-label text-label-md text-light-primary hover:bg-light-primary-container/30 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span>Add Product</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto rounded-sm border border-light-outline-variant">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-subtle border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Product</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Available Fresh Stock</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Quantity (kg)</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-sm">Unit Price</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-sm">Subtotal</th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm w-10"><span class="sr-only">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody id="line-items-body" class="divide-y divide-light-outline-variant bg-light-surface">
+                  <!-- Populated dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Order Totals Bar -->
+            <div class="rounded-sm bg-light-surface-subtle border border-light-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Order Weight:</span>
+                <span id="total-weight-display" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">85.00 kg</span>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Order Total:</span>
+                <span id="order-total-display" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">₱19,650.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-end gap-gutter-md">
+            <button type="button" id="save-pending-btn" class="rounded-sm border border-light-outline bg-light-surface px-gutter-lg py-gutter-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+              Save as Pending Order
+            </button>
+            <button type="button" id="complete-sale-btn" class="inline-flex items-center gap-gutter-sm rounded-sm bg-light-primary hover:bg-forest-green-hover px-gutter-xl py-gutter-md font-label text-label-lg text-light-on-primary shadow-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">point_of_sale</span>
+              <span>Complete Walk-In Sale &amp; Deduct Stock Now</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Right Column (35%): Live FEFO Batch Preview Card -->
+        <aside aria-label="Live FEFO batch preview" class="lg:sticky lg:top-24 rounded border border-light-outline-variant bg-light-surface shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Live FEFO Batch Preview</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Exact batch codes &amp; expiry dates allocated for these quantities.</p>
+            </div>
+            <span class="rounded-full bg-light-primary-container px-gutter-md py-gutter-xs text-light-on-primary-container font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Auto-FEFO</span>
+          </div>
+
+          <!-- Order Context Pill Bar -->
+          <div class="rounded-sm bg-light-surface-subtle border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="preview-customer" class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Mang Tonyo Sari-Sari &amp; Eatery</span>
+              <span id="preview-channel" class="rounded-full bg-light-secondary-container px-gutter-md py-gutter-xs text-light-on-secondary-container font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Walk-In</span>
+            </div>
+            <span id="preview-date" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Target Date: Dec 22, 2026</span>
+          </div>
+
+          <!-- Dynamic Batch Breakdown List -->
+          <div id="fefo-preview-list" class="flex flex-col gap-gutter-md">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <div class="rounded-sm border border-light-outline-variant bg-light-surface-subtle px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">verified_user</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Expired batches are automatically blocked from allocation.</span>
+          </div>
+        </aside>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const PRODUCTS = {
+      longganisa: {
+        id: 'longganisa',
+        name: 'Homemade Pork Longganisa',
+        price: 240.00,
+        availableKg: 420.00,
+        batches: [
+          { code: 'BATCH-20261219-01', qty: 50.00, expires: 'Dec 24, 2026', pullFirst: true },
+          { code: 'BATCH-20261220-02', qty: 180.00, expires: 'Dec 27, 2026', pullFirst: false },
+          { code: 'BATCH-20261221-01', qty: 190.00, expires: 'Dec 29, 2026', pullFirst: false }
+        ]
+      },
+      tocino: {
+        id: 'tocino',
+        name: 'Sweet Pork Tocino',
+        price: 210.00,
+        availableKg: 310.00,
+        batches: [
+          { code: 'BATCH-20261220-01', qty: 110.00, expires: 'Dec 26, 2026', pullFirst: false },
+          { code: 'BATCH-20261221-03', qty: 200.00, expires: 'Dec 29, 2026', pullFirst: false }
+        ]
+      },
+      tapa: {
+        id: 'tapa',
+        name: 'Beef Tapa',
+        price: 310.00,
+        availableKg: 145.00,
+        batches: [
+          { code: 'BATCH-20261219-04', qty: 35.00, expires: 'Dec 24, 2026', pullFirst: true },
+          { code: 'BATCH-20261221-02', qty: 110.00, expires: 'Dec 28, 2026', pullFirst: false }
+        ]
+      },
+      siomai: {
+        id: 'siomai',
+        name: 'Pork Siomai',
+        price: 195.00,
+        availableKg: 260.00,
+        batches: [
+          { code: 'BATCH-20261220-05', qty: 90.00, expires: 'Dec 25, 2026', pullFirst: true },
+          { code: 'BATCH-20261222-01', qty: 170.00, expires: 'Dec 30, 2026', pullFirst: false }
+        ]
+      }
+    };
+
+    let lineItems = [
+      { productId: 'longganisa', qty: 60 },
+      { productId: 'tocino', qty: 25 }
+    ];
+
+    const lineItemsBody = document.getElementById('line-items-body');
+    const fefoPreviewList = document.getElementById('fefo-preview-list');
+    const totalWeightDisplay = document.getElementById('total-weight-display');
+    const orderTotalDisplay = document.getElementById('order-total-display');
+    const registeredStoreSelect = document.getElementById('registered-store');
+    const customerNameInput = document.getElementById('customer-name');
+    const scheduledDateInput = document.getElementById('scheduled-date');
+    const previewCustomer = document.getElementById('preview-customer');
+    const previewChannel = document.getElementById('preview-channel');
+    const previewDate = document.getElementById('preview-date');
+
+    function formatPeso(amount) {
+      return '₱' + amount.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatDateLabel(isoDate) {
+      if (!isoDate) return 'No date selected';
+      const d = new Date(isoDate + 'T00:00:00');
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function renderLineItems() {
+      lineItemsBody.innerHTML = '';
+      let totalWeight = 0;
+      let orderTotal = 0;
+
+      lineItems.forEach((item, idx) => {
+        const product = PRODUCTS[item.productId];
+        const qty = Math.max(0, Number(item.qty) || 0);
+        const subtotal = qty * product.price;
+        totalWeight += qty;
+        orderTotal += subtotal;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="px-gutter-md py-gutter-sm">
+            <select data-row="${idx}" class="row-product w-full min-w-[190px] rounded-sm border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              ${Object.values(PRODUCTS).map(p => `<option value="${p.id}" ${p.id === item.productId ? 'selected' : ''}>${p.name}</option>`).join('')}
+            </select>
+          </td>
+          <td class="px-gutter-md py-gutter-sm whitespace-nowrap">
+            <span class="inline-flex items-center rounded-full bg-light-primary-container px-gutter-md py-gutter-xs text-light-on-primary-container font-label text-label-sm tabular-nums">${product.availableKg.toFixed(2)} kg</span>
+          </td>
+          <td class="px-gutter-md py-gutter-sm">
+            <input
+              type="number"
+              min="1"
+              max="${product.availableKg}"
+              step="1"
+              value="${qty}"
+              data-row="${idx}"
+              aria-label="Quantity in kg for ${product.name}"
+              class="row-qty w-24 rounded-sm border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary"
+            >
+          </td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-md text-light-on-surface-variant tabular-nums whitespace-nowrap">${formatPeso(product.price)}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">${formatPeso(subtotal)}</td>
+          <td class="px-gutter-sm py-gutter-sm text-center">
+            <button
+              type="button"
+              data-row="${idx}"
+              class="row-remove p-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container/40 transition-colors duration-state-change ${lineItems.length <= 1 ? 'opacity-40 pointer-events-none' : ''}"
+              aria-label="Remove ${product.name}"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+            </button>
+          </td>
+        `;
+        lineItemsBody.appendChild(tr);
+      });
+
+      totalWeightDisplay.textContent = `${totalWeight.toFixed(2)} kg`;
+      orderTotalDisplay.textContent = formatPeso(orderTotal);
+
+      attachRowEvents();
+      renderFefoPreview();
+    }
+
+    function renderFefoPreview() {
+      fefoPreviewList.innerHTML = '';
+
+      lineItems.forEach(item => {
+        const product = PRODUCTS[item.productId];
+        let remaining = Math.max(0, Number(item.qty) || 0);
+        if (remaining <= 0) return;
+
+        const card = document.createElement('div');
+        card.className = 'rounded-sm border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col gap-gutter-sm';
+
+        let batchRowsHtml = '';
+        for (const batch of product.batches) {
+          if (remaining <= 0) break;
+          const take = Math.min(remaining, batch.qty);
+          remaining -= take;
+
+          const rowClass = batch.pullFirst
+            ? 'border-light-warning/40 bg-light-warning-container/40'
+            : 'border-light-outline-variant bg-light-surface-subtle';
+
+          const badgeHtml = batch.pullFirst
+            ? `<span class="rounded-full bg-light-warning-container px-gutter-sm py-gutter-xs text-light-on-warning-container font-label text-label-sm whitespace-nowrap">PULL FIRST</span>`
+            : `<span class="rounded-full bg-light-primary-container px-gutter-sm py-gutter-xs text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Fresh</span>`;
+
+          batchRowsHtml += `
+            <div class="rounded-sm border ${rowClass} p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-on-surface">${batch.code}</span>
+                ${badgeHtml}
+              </div>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Expires ${batch.expires}</span>
+                <span class="font-title text-title-md text-light-on-surface tabular-nums">-${take.toFixed(2)} kg</span>
+              </div>
+            </div>
+          `;
+        }
+
+        if (remaining > 0) {
+          batchRowsHtml += `
+            <div class="rounded-sm border border-light-error/40 bg-light-error-container/40 p-gutter-sm font-body text-body-sm text-light-on-error-container">
+              Insufficient fresh stock: ${remaining.toFixed(2)} kg unallocated.
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-title text-title-md text-light-on-surface">${product.name}</span>
+            <span class="font-label text-label-md text-light-primary tabular-nums whitespace-nowrap">${Number(item.qty).toFixed(2)} kg</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            ${batchRowsHtml}
+          </div>
+        `;
+
+        fefoPreviewList.appendChild(card);
+      });
+    }
+
+    function attachRowEvents() {
+      document.querySelectorAll('.row-product').forEach(select => {
+        select.addEventListener('change', (e) => {
+          const idx = Number(e.target.dataset.row);
+          lineItems[idx].productId = e.target.value;
+          renderLineItems();
+        });
+      });
+
+      document.querySelectorAll('.row-qty').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const idx = Number(e.target.dataset.row);
+          lineItems[idx].qty = Math.max(0, Number(e.target.value) || 0);
+          renderLineItems();
+        });
+      });
+
+      document.querySelectorAll('.row-remove').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          if (lineItems.length <= 1) return;
+          const idx = Number(e.currentTarget.dataset.row);
+          lineItems.splice(idx, 1);
+          renderLineItems();
+        });
+      });
+    }
+
+    document.getElementById('add-product-btn').addEventListener('click', () => {
+      const used = new Set(lineItems.map(i => i.productId));
+      const next = Object.keys(PRODUCTS).find(id => !used.has(id)) || 'siomai';
+      lineItems.push({ productId: next, qty: 10 });
+      renderLineItems();
+    });
+
+    // Channel selector interactivity
+    document.querySelectorAll('input[name="order_channel"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        document.querySelectorAll('.channel-card').forEach(card => {
+          card.classList.remove('border-2', 'border-light-primary', 'bg-light-primary-container/25');
+          card.classList.add('border', 'border-light-outline-variant', 'bg-light-surface');
+        });
+        const selectedCard = e.target.closest('.channel-card');
+        selectedCard.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface');
+        selectedCard.classList.add('border-2', 'border-light-primary', 'bg-light-primary-container/25');
+        previewChannel.textContent = e.target.value;
+      });
+    });
+
+    function syncCustomerPreview() {
+      const store = registeredStoreSelect.value.trim();
+      const customName = customerNameInput.value.trim();
+      previewCustomer.textContent = store || customName || 'Walk-In Customer';
+    }
+
+    registeredStoreSelect.addEventListener('change', syncCustomerPreview);
+    customerNameInput.addEventListener('input', syncCustomerPreview);
+    scheduledDateInput.addEventListener('change', () => {
+      previewDate.textContent = `Target Date: ${formatDateLabel(scheduledDateInput.value)}`;
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('intake-toast');
+      document.getElementById('intake-toast-text').textContent = message;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 4000);
+    }
+
+    document.getElementById('save-pending-btn').addEventListener('click', () => {
+      showToast(`Saved as Pending Order (${previewCustomer.textContent}) — added to Staff Queue.`);
+    });
+
+    document.getElementById('complete-sale-btn').addEventListener('click', () => {
+      showToast(`Walk-In Sale Completed — FEFO batches deducted immediately.`);
+    });
+
+    renderLineItems();
+  </script>
+
+
+</body></html>
