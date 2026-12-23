@@ -1,0 +1,22 @@
+[github_app]
+pr_commands = ["/describe", "/review", "/improve"]
+handle_push_trigger = true
+push_commands = ["/review"]
+feedback_on_draft_pr = false
+
+[review_agent]
+enable_review_md = true
+issues_user_guidelines = """
+- Flag raw DB:: queries or Eloquent queries inside Controllers; enforce Service/Action layers.
+- Flag Models missing explicit $fillable or using unguarded $guarded = [].
+- Flag sensitive fields (tokens, secrets, API keys) missing 'encrypted' casts or $hidden entries.
+- Flag unescaped Blade output ({!! !!}) or missing FormRequest validation.
+- Check database migrations for missing foreign key constraints and indexes.
+"""
+compliance_user_guidelines = """
+- Enforce strict_types=1 in new PHP files.
+- Ensure proper authorization checks (Policies or Gates) exist before mutating user records.
+"""
+
+[pr_code_suggestions]
+committable_code_suggestions = true
