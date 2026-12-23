@@ -381,10 +381,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      function formatPeso(value) {
+        return `₱${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      function createProductRow(input, kg, price, lineTotal) {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-gutter-sm py-gutter-sm';
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0';
+
+        const nameEl = document.createElement('p');
+        nameEl.className = 'font-title text-title-md text-light-on-surface';
+        nameEl.textContent = input.dataset.name || '';
+
+        const detailEl = document.createElement('span');
+        detailEl.className = 'font-body text-body-sm text-light-on-surface-variant tabular-nums';
+        detailEl.textContent = `${kg.toFixed(2)} kg × ₱${price.toFixed(2)}`;
+
+        info.appendChild(nameEl);
+        info.appendChild(detailEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-gutter-sm shrink-0';
+
+        const totalEl = document.createElement('span');
+        totalEl.className = 'font-title text-title-md text-light-on-surface tabular-nums';
+        totalEl.textContent = formatPeso(lineTotal);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.setAttribute('data-remove', input.id);
+        removeBtn.setAttribute('aria-label', `Remove ${input.dataset.name || ''}`);
+        removeBtn.className = 'remove-btn rounded-sm p-gutter-xs text-light-outline hover:text-light-error hover:bg-light-error-container transition-colors duration-state-change';
+
+        const icon = document.createElement('span');
+        icon.className = 'material-symbols-outlined text-title-md';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = 'delete';
+
+        removeBtn.appendChild(icon);
+        actions.appendChild(totalEl);
+        actions.appendChild(removeBtn);
+        row.appendChild(info);
+        row.appendChild(actions);
+
+        return row;
+      }
+
       function updateSummary() {
         let totalKg = 0;
         let totalPhp = 0;
-        let html = '';
+        const rows = [];
         qtyInputs.forEach(input => {
           const kg = Math.max(0, parseFloat(input.value) || 0);
           const price = parseFloat(input.dataset.price) || 0;
@@ -392,23 +441,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             totalKg += kg;
             const lineTotal = kg * price;
             totalPhp += lineTotal;
-            html += `<div class="flex items-center justify-between gap-gutter-sm py-gutter-sm">
-              <div class="min-w-0">
-                <p class="font-title text-title-md text-light-on-surface">${input.dataset.name}</p>
-                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">${kg.toFixed(2)} kg × ₱${price.toFixed(2)}</span>
-              </div>
-              <div class="flex items-center gap-gutter-sm shrink-0">
-                <span class="font-title text-title-md text-light-on-surface tabular-nums">₱${lineTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                <button type="button" data-remove="${input.id}" aria-label="Remove ${input.dataset.name}" class="remove-btn rounded-sm p-gutter-xs text-light-outline hover:text-light-error hover:bg-light-error-container transition-colors duration-state-change">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
-                </button>
-              </div>
-            </div>`;
+            rows.push(createProductRow(input, kg, price, lineTotal));
           }
         });
-        summaryLines.innerHTML = html || '<p class="font-body text-body-sm text-light-on-surface-variant py-gutter-md">No products selected yet. Add quantities from the catalog.</p>';
+
+        summaryLines.replaceChildren();
+        if (rows.length > 0) {
+          rows.forEach(row => summaryLines.appendChild(row));
+        } else {
+          const empty = document.createElement('p');
+          empty.className = 'font-body text-body-sm text-light-on-surface-variant py-gutter-md';
+          empty.textContent = 'No products selected yet. Add quantities from the catalog.';
+          summaryLines.appendChild(empty);
+        }
+
         summaryWeight.textContent = `${totalKg.toFixed(2)} kg`;
-        summarySubtotal.textContent = `₱${totalPhp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        summarySubtotal.textContent = formatPeso(totalPhp);
         bindRemoveButtons();
       }
 
