@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Semgrep Community rules (p/php, p/security-audit)
-        run: semgrep scan --config p/php --config p/security-audit --metrics=off --sarif --output=semgrep.sarif
+        run: semgrep scan --config p/php --config p/security-audit --metrics=off --error --sarif --output=semgrep.sarif
 
       - name: Upload SARIF to GitHub Code Scanning
         if: always()
