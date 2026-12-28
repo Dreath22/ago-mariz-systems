@@ -69,6 +69,79 @@ class FefoSalesService
     }
 
     /**
+     * Encode an order taken by staff from walk-in, messenger, or phone channels.
+     * Pending orders are saved for later packing; immediate orders deduct FEFO stock now.
+     *
+     * @param  array<int, array{product_id: int|string, quantity: float|int|string}>  $items
+     */
+    public function createStaffOrder(
+        User $actor,
+        OrderSource $source,
+        ?User $customer,
+        ?string $customerName,
+        CarbonInterface $scheduledDate,
+        array $items,
+        ?string $notes = null,
+        bool $completeImmediately = false,
+    ): Sale {
+        if ($source === OrderSource::CustomerPortal) {
+            throw ValidationException::withMessages([
+                'order_source' => 'Staff intake only accepts walk-in, messenger, or phone orders.',
+            ]);
+        }
+
+        if ($customer && ! $customer->isCustomer()) {
+            throw ValidationException::withMessages([
+                'customer_id' => 'The linked account must be a customer account.',
+            ]);
+        }
+
+        $customerName = trim((string) $customerName);
+
+        if (! $customer && $customerName === '') {
+            throw ValidationException::withMessages([
+                'customer_name' => 'Enter a buyer name or link a registered customer.',
+            ]);
+        }
+
+        $targetDate = $completeImmediately
+            ? Carbon::today()
+            : Carbon::parse($scheduledDate)->startOfDay();
+
+        if ($targetDate->lt(Carbon::today())) {
+            throw ValidationException::withMessages([
+                'scheduled_date' => 'The scheduled date must be today or later.',
+            ]);
+        }
+
+        $lineItems = $this->buildLineItems($items, $targetDate, 'items');
+
+        return DB::transaction(function () use ($actor, $source, $customer, $customerName, $targetDate, $lineItems, $notes, $completeImmediately): Sale {
+            $sale = Sale::create([
+                'reference_no' => $this->nextReferenceNo(),
+                'customer_id' => $customer?->id,
+                'customer_name' => $customer?->business_name ?: ($customer?->name ?: ($customerName !== '' ? $customerName : null)),
+                'processed_by' => $actor->id,
+                'order_source' => $source,
+                'status' => SaleStatus::Pending,
+                'scheduled_date' => $targetDate->toDateString(),
+                'notes' => filled($notes) ? trim($notes) : null,
+                'total_amount' => array_sum(array_column($lineItems, 'subtotal')),
+            ]);
+
+            foreach ($lineItems as $lineItem) {
+                $sale->items()->create($lineItem);
+            }
+
+            if ($completeImmediately) {
+                return $this->completeSale($sale, $actor);
+            }
+
+            return $sale->load('items.product');
+        });
+    }
+
+    /**
      * Read-only FEFO picking guide for a pending order: which batches to pull, earliest expiry first.
      *
      * @return list<array{

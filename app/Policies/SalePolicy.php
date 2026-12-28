@@ -45,6 +45,14 @@ class SalePolicy
     }
 
     /**
+     * Staff and admin fulfil pending orders by picking FEFO batches.
+     */
+    public function fulfill(User $user, Sale $sale): bool
+    {
+        return ($user->isAdmin() || $user->isStaff()) && $sale->status === SaleStatus::Pending;
+    }
+
+    /**
      * Pending orders can be rescheduled by staff, admin, or the owning customer.
      */
     public function reschedule(User $user, Sale $sale): bool

@@ -16,16 +16,16 @@ Do NOT load: the customer portal design, the analytics design, other stages' con
 
 1. If an input is missing or empty, stop and say which.
 2. Work the checklist in order. Tick each box only after the item is verified.
-   - [ ] Build `app/Services/FefoSalesService.php` implementing:
+   - [x] Build `app/Services/FefoSalesService.php` implementing:
      - `previewFefoAllocation(Sale $sale)` — read-only FEFO picking guide for a `pending` order (from `specs.md` step 4; project rule 2 requires it in the service).
      - `createPendingOrder(User $customer, Carbon $scheduledDate, array $items, ?string $notes)`: validates stock for `$scheduledDate` and creates a `pending` order.
      - `rescheduleOrder(Sale $sale, Carbon $newDate, ?string $reason)`: ensures `status === 'pending'`, validates batch availability for `$newDate`, updates `scheduled_date`, and appends audit notes.
      - `cancelOrder(Sale $sale, User $actor, string $reason)`: cancels `pending` orders directly; if `completed` (Admin only), restores `quantity_deducted` to original `product_batches` inside `DB::transaction()`.
      - `completeSale(Sale $sale, User $processor)`: runs inside `DB::transaction()` with `lockForUpdate()`, deducts quantities across `expiration_date ASC, id ASC` eligible batches, creates `sale_item_batch_allocations`, and sets `status = 'completed'`.
-   - [ ] Write Pest/PHPUnit feature tests verifying FEFO order, multi-batch spillover, expiration blocking on postponed dates, and stock restoration on voided sales.
-   - [ ] Build `SaleResource` in Filament with tabs (`Pending Orders`, `Completed Sales`, `Cancelled`) and actions for **Approve & Fulfill (FEFO)**, **Reschedule**, and **Cancel/Void**.
-   - [ ] Make the `SaleResource` create form encode `walk-in`, `messenger`, and `phone` orders: link a registered `customer_id` or enter a walk-in `customer_name`, save as `pending` or complete immediately (specs step 1).
-   - [ ] Enforce role boundaries through Policies: Staff can encode, preview, fulfil, reschedule and cancel `pending` orders, but cannot void `completed` sales; only Admin voids a completed sale. Customers never reach `/admin`.
+   - [x] Write Pest/PHPUnit feature tests verifying FEFO order, multi-batch spillover, expiration blocking on postponed dates, and stock restoration on voided sales. (`tests/Feature/FefoSalesServiceTest.php`; also `createStaffOrder` uses the same service.)
+   - [x] Build `SaleResource` in Filament with tabs (`Pending Orders`, `Completed Sales`, `Cancelled`) and actions for **Approve & Fulfill (FEFO)**, **Reschedule**, and **Cancel/Void**. (`SaleResource`, `ListSales::getTabs()`, `SaleActions`, `ViewSale` FEFO picking guide infolist; verified by `tests/Feature/SaleResourceTest.php`.)
+   - [x] Make the `SaleResource` create form encode `walk-in`, `messenger`, and `phone` orders: link a registered `customer_id` or enter a walk-in `customer_name`, save as `pending` or complete immediately (specs step 1). (`SaleForm` + `CreateSale` call `FefoSalesService::createStaffOrder`; verified by `SaleResourceTest`.)
+   - [x] Enforce role boundaries through Policies: Staff can encode, preview, fulfil, reschedule and cancel `pending` orders, but cannot void `completed` sales; only Admin voids a completed sale. Customers never reach `/admin`. (`SalePolicy::fulfill/reschedule/cancel`; verified by `SaleResourceTest`.)
 3. Run `php artisan migrate` and `php artisan test --compact` from the workspace root.
 
 ## Outputs
