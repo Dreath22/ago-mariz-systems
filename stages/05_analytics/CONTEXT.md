@@ -17,10 +17,10 @@ Do NOT load: the customer portal design, the staff design brief, other stages' c
 
 1. If an input is missing or empty, stop and say which.
 2. Work the checklist in order. Tick each box only after the item is verified.
-   - [ ] Build Filament Dashboard KPI widgets populated with static dummy data arrays.
-   - [ ] Build Admin-only custom pages `/admin/analytics` and `/admin/projections` populated with static dummy data arrays. Do NOT build real SQL aggregations or the SMA algorithm yet (project rule 1).
-   - [ ] Create `DatabaseSeeder` with sample grocery store buyers, staff accounts, products, and multi-expiry batches.
-   - [ ] Block Staff from the analytics and projections pages and from Users management; gate both through Policies.
+   - [x] Build Filament Dashboard KPI widgets populated with static dummy data arrays. (`DashboardStats`, `SalesPerformanceChart`, `ExpiringBatches` + `App\Support\DummyAnalytics`; role-appropriate KPIs: staff do not see financial KPI.)
+   - [x] Build Admin-only custom pages `/admin/analytics` and `/admin/projections` populated with static dummy data arrays. Do NOT build real SQL aggregations or the SMA algorithm yet (project rule 1). (`Analytics`, `Projections` pages + views use hardcoded arrays only.)
+   - [x] Create `DatabaseSeeder` with sample grocery store buyers, staff accounts, products, and multi-expiry batches. (Idempotent `updateOrCreate`; admin/staff/staff2/customer demo accounts with password `password123`; calls `InventorySeeder`.)
+   - [x] Block Staff from the analytics and projections pages and from Users management; gate both through Policies. (`ReportPolicy` registered as Gates `view-analytics` and `view-projections`; `UserPolicy` already admin-only. Verified by `tests/Feature/AnalyticsAccessTest.php`.)
 3. Run `php artisan migrate --seed` and `php artisan test --compact` from the workspace root.
 
 ## Outputs
