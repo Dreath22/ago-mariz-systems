@@ -31,3 +31,14 @@ A Laravel + Filament capstone workspace. The docs describe what to build; the nu
 ## The one rule
 
 Follow the project rules. No FEFO logic lives outside `app/Services/FefoSalesService.php`. Nothing moves to the next milestone until the last one's check passes.
+
+
+## Always work through a pull request
+
+The AI review workflow runs on pull requests. Always:
+
+1. Create or switch to a feature branch before you commit. Never commit directly to the default branch.
+2. Push the branch to origin and open a pull request.
+3. Push later commits to the same pull request branch so the AI review runs again on every update.
+
+Do not merge the pull request yourself unless the user asks.
